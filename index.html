@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111720" />
+    <meta name="description" content="Run the rain-slick streets of a city that never ends." />
+    <title>AFTERGLOW — Cityline Sprint</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="game">
+      <div id="scene" aria-label="Three-dimensional endless runner game"></div>
+      <div class="vignette"></div>
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Afterglow home"><span class="mark">A</span><span>AFTERGLOW<small> CITYLINE SPRINT</small></span></a>
+        <div class="top-actions">
+          <div class="weather"><span class="weather-dot"></span> NIGHT RAIN <span id="clock">21:48</span></div>
+          <button class="icon-button" id="sound-toggle" aria-label="Toggle sound" title="Toggle sound"><span id="sound-icon">♫</span></button>
+          <button class="icon-button" id="pause-button" aria-label="Pause game" title="Pause" hidden>Ⅱ</button>
+        </div>
+      </header>
+
+      <section class="hud" id="hud" aria-live="polite" hidden>
+        <div class="stat"><span>DISTANCE</span><strong><b id="distance">000</b><i>m</i></strong></div>
+        <div class="stat score-stat"><span>RUN SCORE</span><strong id="score">000000</strong></div>
+        <div class="stat coin-stat"><span>COLLECTED</span><strong><b id="coins">0</b><i> ◈</i></strong></div>
+      </section>
+
+      <aside class="powerup" id="powerup" hidden><span class="powerup-orb">✦</span><span><b id="powerup-name">SHIELD</b><small id="powerup-time">ACTIVE · 8s</small></span></aside>
+
+      <section class="screen" id="start-screen">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE CITY IS YOURS <span class="eyebrow-line"></span></div>
+        <h1>RUN INTO<br /><em>THE AFTERGLOW.</em></h1>
+        <p class="intro">One more block. One more breath.<br />See how far the night will take you.</p>
+        <button class="primary-button" id="start-button"><span>START RUN</span><b>↗</b></button>
+        <div class="control-hint"><span class="keys"><kbd>←</kbd><kbd>→</kbd></span> CHANGE LANES <i></i><span class="keys"><kbd>↑</kbd><kbd>↓</kbd></span> JUMP / SLIDE</div>
+        <div class="mobile-hint">SWIPE TO MOVE · TAP TO JUMP</div>
+      </section>
+
+      <section class="screen message-screen" id="pause-screen" hidden>
+        <div class="eyebrow"><span class="eyebrow-line"></span> TAKE YOUR TIME <span class="eyebrow-line"></span></div>
+        <h2>PAUSED<span class="accent">.</span></h2>
+        <p class="intro">The city can wait.</p>
+        <button class="primary-button" id="resume-button"><span>RESUME RUN</span><b>↗</b></button>
+        <button class="text-button" id="pause-restart">START A FRESH RUN</button>
+      </section>
+
+      <section class="screen message-screen" id="gameover-screen" hidden>
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE NIGHT KEEPS GOING <span class="eyebrow-line"></span></div>
+        <h2>GOOD RUN<span class="accent">.</span></h2>
+        <p class="intro" id="run-summary">You made it 0 meters.</p>
+        <div class="result-grid"><div><small>RUN SCORE</small><strong id="final-score">0</strong></div><div><small>BEST RUN</small><strong id="best-score">0</strong></div><div><small>COINS</small><strong id="final-coins">0</strong></div></div>
+        <button class="primary-button" id="restart-button"><span>RUN IT BACK</span><b>↗</b></button>
+        <p class="restart-hint">PRESS <kbd>ENTER</kbd> TO RUN AGAIN</p>
+      </section>
+
+      <footer class="footer"><span>AFTERGLOW <i>—</i> EST. 21:48</span><span class="footer-center">KEEP MOVING. FIND YOUR LIGHT.</span><span>BEST <b id="best-inline">000000</b></span></footer>
+      <div class="toast" id="toast" aria-live="polite"></div>
+    </main>
+    <script type="module" src="./src/game.js"></script>
+  </body>
+</html>
